@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aconchego da Vida — O único chalé que existe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --linen:#F7F1E6;
+    --linen-deep:#EFE6D3;
+    --forest:#1F2E24;
+    --forest-2:#2C4031;
+    --clay:#9C6B45;
+    --clay-deep:#7F5333;
+    --gold:#D9A857;
+    --gold-deep:#B9893E;
+    --ink:#241F1A;
+    --paper:#FFFCF6;
+    --muted:#7A7264;
+    --line:rgba(36,31,26,0.12);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:var(--linen);color:var(--ink);font-family:'Inter',sans-serif;line-height:1.5;}
+  img,svg{max-width:100%;display:block;}
+  .container{max-width:1140px;margin:0 auto;padding:0 24px;}
+  .eyebrow{font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:.14em;font-size:11.5px;color:var(--clay-deep);}
+  h1,h2,h3{font-family:'Fraunces',serif;color:var(--forest);margin:0;}
+  a{color:inherit;}
+
+  /* nav */
+  header.site{position:sticky;top:0;z-index:40;background:rgba(247,241,230,0.86);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;max-width:1140px;margin:0 auto;}
+  .nav .brand{display:flex;align-items:center;gap:10px;}
+  .nav .brand svg{width:30px;height:30px;}
+  .nav .brand span{font-family:'Fraunces',serif;font-weight:600;font-size:18px;color:var(--forest);}
+  .nav nav a{font-size:13.5px;font-weight:600;color:var(--forest);text-decoration:none;margin-left:26px;}
+  .nav nav a:hover{color:var(--clay-deep);}
+  .nav .cta-mini{display:none;}
+  @media (min-width:760px){.nav .cta-mini{display:inline-flex;}}
+  .nav nav{display:none;}
+  @media (min-width:760px){.nav nav{display:block;}}
+
+  /* hero */
+  .hero{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--forest) 0%, var(--forest-2) 100%);color:#fff;padding:64px 0 0;}
+  .hero-inner{display:grid;grid-template-columns:1.05fr 0.95fr;gap:30px;align-items:center;}
+  @media (max-width:880px){.hero-inner{grid-template-columns:1fr;}}
+  .hero-copy{padding:30px 0 60px;}
+  .hero .eyebrow{color:var(--gold);}
+  .hero h1{font-size:clamp(34px,5.4vw,58px);font-weight:600;color:#fff;line-height:1.04;margin:14px 0 18px;letter-spacing:-0.01em;}
+  .hero h1 em{font-style:italic;color:var(--gold);font-weight:500;}
+  .hero p.lead{font-size:17px;color:#E8E2D2;max-width:480px;margin:0 0 28px;}
+  .hero-ctas{display:flex;gap:12px;flex-wrap:wrap;}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14.5px;padding:13px 22px;border-radius:30px;text-decoration:none;border:1px solid transparent;transition:transform .15s ease, opacity .2s ease;}
+  .btn:hover{transform:translateY(-1px);}
+  .btn-gold{background:var(--gold);color:var(--forest);}
+  .btn-gold:hover{background:#ecc279;}
+  .btn-outline{border-color:rgba(255,255,255,0.35);color:#fff;}
+  .btn-outline:hover{background:rgba(255,255,255,0.08);}
+  .btn-dark{background:var(--forest);color:#fff;}
+  .btn-dark:hover{background:var(--forest-2);}
+
+  .hero-art{position:relative;height:420px;}
+  @media (max-width:880px){.hero-art{height:300px;}}
+
+  .avail-pill{
+    display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);
+    border-radius:30px;padding:8px 14px 8px 8px;font-size:13px;margin-top:26px;color:#fff;
+  }
+  .avail-dot{width:9px;height:9px;border-radius:50%;background:#7FBE8C;flex-shrink:0;}
+  .avail-dot.busy{background:#D98E57;}
+
+  /* section shells */
+  section{padding:74px 0;}
+  .section-head{max-width:620px;margin-bottom:40px;}
+  .section-head h2{font-size:clamp(26px,3.6vw,36px);font-weight:600;margin-top:10px;line-height:1.12;}
+  .section-head p{color:var(--muted);font-size:15.5px;margin-top:12px;}
+
+  /* exclusivity / why one chalet */
+  .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  @media (max-width:800px){.why-grid{grid-template-columns:1fr;}}
+  .why-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:28px 24px;}
+  .why-card .mark{font-family:'Fraunces',serif;font-size:30px;color:var(--gold-deep);margin-bottom:14px;}
+  .why-card h3{font-size:18px;margin-bottom:8px;}
+  .why-card p{color:var(--muted);font-size:14px;margin:0;}
+
+  /* experience */
+  .exp-wrap{background:var(--linen-deep);}
+  .exp-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;}
+  @media (max-width:840px){.exp-grid{grid-template-columns:1fr;}}
+  .exp-list{list-style:none;margin:0;padding:0;}
+  .exp-list li{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);}
+  .exp-list li:last-child{border-bottom:none;}
+  .exp-list .ico{width:34px;height:34px;flex-shrink:0;border-radius:9px;background:var(--forest);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:16px;}
+  .exp-list .txt b{display:block;font-size:14.5px;color:var(--forest);}
+  .exp-list .txt span{font-size:13px;color:var(--muted);}
+
+  /* gallery placeholders */
+  .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+  @media (max-width:760px){.gallery{grid-template-columns:repeat(2,1fr);}}
+  .ph{
+    aspect-ratio:1/1;border-radius:14px;border:1.5px dashed var(--clay);background:repeating-linear-gradient(135deg, #EFE6D3 0 10px, #F4ECDC 10px 20px);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--clay-deep);font-size:12px;padding:10px;gap:6px;
+  }
+  .ph svg{width:26px;height:26px;opacity:.7;}
+
+  /* location */
+  .loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;}
+  @media (max-width:840px){.loc-grid{grid-template-columns:1fr;}}
+  .loc-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:26px;}
+  .loc-card .addr{font-family:'Fraunces',serif;font-size:19px;color:var(--forest);margin:10px 0 4px;}
+  .map-ph{height:280px;border-radius:16px;border:1.5px dashed var(--clay);background:var(--linen-deep);display:flex;align-items:center;justify-content:center;color:var(--clay-deep);font-size:13px;text-align:center;padding:20px;}
+
+  /* booking */
+  .book-wrap{background:var(--forest);color:#fff;text-align:center;}
+  .book-wrap .eyebrow{color:var(--gold);}
+  .book-wrap h2{color:#fff;font-size:clamp(26px,4vw,38px);margin:12px 0 14px;}
+  .book-wrap p{color:#D9D3C0;max-width:480px;margin:0 auto 28px;}
+  .book-ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+
+  footer{padding:38px 0;border-top:1px solid var(--line);}
+  .foot-grid{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);}
+  .foot-grid a{color:var(--forest);font-weight:600;text-decoration:none;}
+
+  .note{
+    background:#FBEFD3;border:1px solid var(--gold);border-radius:10px;padding:10px 14px;font-size:12.5px;color:#7A5A16;margin-top:10px;
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="nav">
+    <div class="brand">
+      <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M6 34 L32 12 L58 34" stroke="#1F2E24" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M14 30 V54 H50 V30" stroke="#9C6B45" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="27" y="38" width="10" height="16" rx="1.5" stroke="#D9A857" stroke-width="3.5"/>
+      </svg>
+      <span>Aconchego da Vida</span>
+    </div>
+    <nav>
+      <a href="#porque">Por que só um chalé</a>
+      <a href="#experiencia">A experiência</a>
+      <a href="#fotos">Fotos</a>
+      <a href="#local">Localização</a>
+    </nav>
+    <a class="btn btn-dark cta-mini" href="#reservar">Reservar</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <span class="eyebrow">Pousada de um único chalé</span>
+      <h1>Não existe<br>o quarto 2.<br><em>Existe só o seu.</em></h1>
+      <p class="lead">Aconchego da Vida é um único chalé, isolado na natureza, para um grupo por vez. Sem vizinho de corredor, sem fila no café da manhã, sem outra família dividindo a piscina. A propriedade inteira é sua enquanto você estiver aqui.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-gold" href="#reservar">Ver disponibilidade</a>
+        <a class="btn btn-outline" href="#experiencia">Conhecer o chalé</a>
+      </div>
+      <div id="availPill" class="avail-pill">
+        <span class="avail-dot" id="availDot"></span>
+        <span id="availText">Consultando disponibilidade…</span>
+      </div>
+    </div>
+    <div class="hero-art">
+      <svg viewBox="0 0 600 480" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#16221B"/>
+            <stop offset="100%" stop-color="#2C4031"/>
+          </linearGradient>
+          <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFE3A6" stop-opacity="0.9"/>
+            <stop offset="100%" stop-color="#FFE3A6" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="600" height="480" fill="url(#sky)"/>
+        <g opacity="0.8">
+          <circle cx="80" cy="60" r="1.6" fill="#fff"/>
+          <circle cx="140" cy="100" r="1.2" fill="#fff"/>
+          <circle cx="220" cy="48" r="1.8" fill="#fff"/>
+          <circle cx="320" cy="80" r="1.3" fill="#fff"/>
+          <circle cx="410" cy="50" r="1.6" fill="#fff"/>
+          <circle cx="480" cy="110" r="1.2" fill="#fff"/>
+          <circle cx="540" cy="70" r="1.7" fill="#fff"/>
+          <circle cx="60" cy="150" r="1.1" fill="#fff"/>
+          <circle cx="500" cy="160" r="1.3" fill="#fff"/>
+        </g>
+        <circle cx="470" cy="90" r="34" fill="#F4E6C2" opacity="0.95"/>
+        <path d="M0 300 L100 230 L190 290 L300 200 L420 280 L520 215 L600 270 L600 480 L0 480 Z" fill="#22301F"/>
+        <path d="M0 340 L120 280 L240 330 L360 260 L480 320 L600 290 L600 480 L0 480 Z" fill="#1B2818"/>
+        <g>
+          <path d="M150 380 L150 300 L160 300 L160 380 Z" fill="#16221B"/>
+          <path d="M155 240 L120 310 L190 310 Z" fill="#1F2E24"/>
+          <path d="M450 390 L450 300 L462 300 L462 390 Z" fill="#16221B"/>
+          <path d="M456 230 L415 312 L497 312 Z" fill="#1F2E24"/>
+        </g>
+        <g transform="translate(228,255)">
+          <path d="M0 70 L72 70 L72 26 L36 0 L0 26 Z" fill="#2C4031" stroke="#0F1712" stroke-width="2"/>
+          <path d="M-6 28 L36 -6 L80 28" fill="none" stroke="#0F1712" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="14" y="34" width="16" height="16" rx="1.5" fill="url(#glow)"/>
+          <rect x="14" y="34" width="16" height="16" rx="1.5" fill="none" stroke="#F4E6C2" stroke-width="1.4"/>
+          <rect x="42" y="34" width="16" height="16" rx="1.5" fill="url(#glow)"/>
+          <rect x="42" y="34" width="16" height="16" rx="1.5" fill="none" stroke="#F4E6C2" stroke-width="1.4"/>
+          <rect x="30" y="50" width="12" height="20" fill="#0F1712"/>
+          <circle cx="40" cy="60" r="1.3" fill="#D9A857"/>
+        </g>
+        <ellipse cx="264" cy="332" rx="120" ry="14" fill="#0F1712" opacity="0.35"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section id="porque">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">O diferencial</span>
+      <h2>Exclusividade não é luxo aqui. É o ponto de partida.</h2>
+      <p>Outras pousadas dividem espaço entre vários quartos. Aconchego da Vida tem apenas um — e isso muda tudo na experiência.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="mark">01</div>
+        <h3>Privacidade real</h3>
+        <p>Nenhum outro hóspede circulando pela área comum, pela piscina ou pelo jardim. Só vocês, do check-in ao check-out.</p>
+      </div>
+      <div class="why-card">
+        <div class="mark">02</div>
+        <h3>Atenção de verdade</h3>
+        <p>A equipe se dedica a um único grupo por estadia. Cada detalhe do preparo é pensado especificamente para vocês.</p>
+      </div>
+      <div class="why-card">
+        <div class="mark">03</div>
+        <h3>Silêncio que descansa</h3>
+        <p>Sem ruído de corredor, sem porta batendo no quarto vizinho. O tipo de silêncio que só existe quando o lugar é só seu.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="exp-wrap" id="experiencia">
+  <div class="container exp-grid">
+    <div>
+      <span class="eyebrow">A experiência</span>
+      <h2 style="font-size:30px;margin:10px 0 16px;">O que está incluso na estadia</h2>
+      <p style="color:var(--muted);font-size:15px;">Substitua os itens abaixo pelos diferenciais reais do seu chalé — esta lista é um ponto de partida.</p>
+    </div>
+    <ul class="exp-list">
+      <li><span class="ico">🛏</span><span class="txt"><b>Cama confortável e roupa de cama de qualidade</b><span>Trocada e preparada antes de cada chegada.</span></span></li>
+      <li><span class="ico">☕</span><span class="txt"><b>Café da manhã incluso</b><span>Pronto para o primeiro dia, com itens locais.</span></span></li>
+      <li><span class="ico">🌲</span><span class="txt"><b>Área externa privativa</b><span>Varanda, jardim ou fogueira — só sua durante a estadia.</span></span></li>
+      <li><span class="ico">📶</span><span class="txt"><b>Wi-Fi e conforto térmico</b><span>Ar-condicionado ou lareira, e internet testada antes da chegada.</span></span></li>
+      <li><span class="ico">🔑</span><span class="txt"><b>Check-in flexível</b><span>Combinado direto com a equipe, sem burocracia de recepção.</span></span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="fotos">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Galeria</span>
+      <h2>O chalé em fotos</h2>
+      <p>Os quadros abaixo são marcadores de posição — envie as fotos reais do chalé (as do seu Instagram, por exemplo) e eu monto a galeria definitiva.</p>
+    </div>
+    <div class="gallery">
+      <div class="ph"><svg viewBox="0 0 24 24" fill="none"><path d="M3 16l5-6 4 4 3-3 6 7" stroke="#9C6B45" stroke-width="1.6"/><circle cx="8" cy="8" r="2" stroke="#9C6B45" stroke-width="1.6"/><rect x="2" y="4" width="20" height="16" rx="2" stroke="#9C6B45" stroke-width="1.6"/></svg>Foto real aqui</div>
+      <div class="ph"><svg viewBox="0 0 24 24" fill="none"><path d="M3 16l5-6 4 4 3-3 6 7" stroke="#9C6B45" stroke-width="1.6"/><circle cx="8" cy="8" r="2" stroke="#9C6B45" stroke-width="1.6"/><rect x="2" y="4" width="20" height="16" rx="2" stroke="#9C6B45" stroke-width="1.6"/></svg>Foto real aqui</div>
+      <div class="ph"><svg viewBox="0 0 24 24" fill="none"><path d="M3 16l5-6 4 4 3-3 6 7" stroke="#9C6B45" stroke-width="1.6"/><circle cx="8" cy="8" r="2" stroke="#9C6B45" stroke-width="1.6"/><rect x="2" y="4" width="20" height="16" rx="2" stroke="#9C6B45" stroke-width="1.6"/></svg>Foto real aqui</div>
+      <div class="ph"><svg viewBox="0 0 24 24" fill="none"><path d="M3 16l5-6 4 4 3-3 6 7" stroke="#9C6B45" stroke-width="1.6"/><circle cx="8" cy="8" r="2" stroke="#9C6B45" stroke-width="1.6"/><rect x="2" y="4" width="20" height="16" rx="2" stroke="#9C6B45" stroke-width="1.6"/></svg>Foto real aqui</div>
+    </div>
+  </div>
+</section>
+
+<section id="local">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Como chegar</span>
+      <h2>Localização</h2>
+    </div>
+    <div class="loc-grid">
+      <div class="loc-card">
+        <span class="eyebrow">Endereço</span>
+        <div class="addr">[ Endereço completo aqui ]</div>
+        <p style="color:var(--muted);font-size:14px;margin:0 0 14px;">Cidade, estado e ponto de referência para facilitar a chegada de carro.</p>
+        <div class="note">Me envie o endereço completo e eu coloco o mapa real aqui, com link direto para o Google Maps.</div>
+      </div>
+      <div class="map-ph">Mapa será inserido aqui<br>quando o endereço for confirmado</div>
+    </div>
+  </div>
+</section>
+
+<section class="book-wrap" id="reservar">
+  <div class="container">
+    <span class="eyebrow">Reserve o chalé</span>
+    <h2>Só existe uma vaga.<br>Garanta a sua.</h2>
+    <p>Fale direto com a gente pelo WhatsApp para confirmar datas e valores.</p>
+    <div class="book-ctas">
+      <a class="btn btn-gold" href="https://wa.me/55SEUNUMEROAQUI" target="_blank" rel="noopener">Falar no WhatsApp</a>
+      <a class="btn btn-outline" href="https://www.instagram.com/aconchegodavidadomo" target="_blank" rel="noopener">Ver no Instagram</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container foot-grid">
+    <span>© <span id="year"></span> Aconchego da Vida — chalé único, hospedagem exclusiva.</span>
+    <a href="https://www.instagram.com/aconchegodavidadomo" target="_blank" rel="noopener">@aconchegodavidadomo</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // ============================================================
+  // COLE AQUI A URL DO SEU REALTIME DATABASE (Firebase)
+  // A MESMA URL usada no arquivo agenda.html
+  // ============================================================
+  var FIREBASE_URL = "https://COLE-SUA-URL-AQUI.firebaseio.com";
+
+  function pad(n){return n<10?"0"+n:""+n;}
+  function toISO(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
+  function fmtBR(s){var p=s.split("-");return p[2]+"/"+p[1]+"/"+p[0];}
+
+  function setAvail(text, busy){
+    document.getElementById("availText").textContent = text;
+    document.getElementById("availDot").className = "avail-dot" + (busy ? " busy" : "");
+  }
+
+  // Lê os mesmos dados da agenda da equipe para mostrar disponibilidade ao vivo.
+  if(FIREBASE_URL.indexOf("COLE-SUA-URL-AQUI") !== -1){
+    setAvail("Fale com a gente para confirmar a disponibilidade.", false);
+  } else {
+    fetch(FIREBASE_URL + "/reservations.json")
+      .then(function(r){ return r.json(); })
+      .then(function(list){
+        list = list || [];
+        var today = toISO(new Date());
+        var active = list.find(function(r){
+          return r.status !== "cancelado" && r.checkin <= today && r.checkout > today;
+        });
+        if(active){
+          setAvail("Ocupado até " + fmtBR(active.checkout) + " — fale com a gente para a próxima data.", true);
+        } else {
+          var future = list
+            .filter(function(r){ return r.status !== "cancelado" && r.checkin > today; })
+            .sort(function(a,b){ return a.checkin.localeCompare(b.checkin); });
+          if(future.length){
+            setAvail("Disponível agora até " + fmtBR(future[0].checkin) + ".", false);
+          } else {
+            setAvail("Disponível agora — fale com a gente!", false);
+          }
+        }
+      })
+      .catch(function(){
+        setAvail("Fale com a gente para confirmar a disponibilidade.", false);
+      });
+  }
+})();
+</script>
+</body>
+</html>
